@@ -60,19 +60,34 @@
         <h2 class="quiz-question">ในปีนี้เค้าเปิดดูคลิปคุณ<br>คลิปไหนบ่อยที่สุด? 👀</h2>
         
         <div class="quiz-options">
-          <!-- เปลี่ยนข้อความในปุ่ม และตั้ง data-correct="true" ที่ข้อที่ถูก -->
-          <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
-            A. 🤪
-          </button>
-          <button class="quiz-btn" data-correct="true" onclick="checkAnswer(this, event)">
-            B. 🎶
-          </button>
-          <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
-            C. 🍰
-          </button>
-          <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
-            D. 🥺
-          </button>
+          <!-- ตั้ง data-correct="true" ที่ข้อที่ถูก -->
+          <div class="quiz-item">
+            <video src="assets/video1.mp4" controls playsinline preload="metadata"></video>
+            <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
+              A. 🤪
+            </button>
+          </div>
+
+          <div class="quiz-item">
+            <video src="assets/video2.mp4" controls playsinline preload="metadata"></video>
+            <button class="quiz-btn" data-correct="true" onclick="checkAnswer(this, event)">
+              B. 🎶
+            </button>
+          </div>
+
+          <div class="quiz-item">
+            <video src="assets/video3.mp4" controls playsinline preload="metadata"></video>
+            <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
+              C. 🍰
+            </button>
+          </div>
+
+          <div class="quiz-item">
+            <video src="assets/video4.mp4" controls playsinline preload="metadata"></video>
+            <button class="quiz-btn" data-correct="false" onclick="checkAnswer(this, event)">
+              D. 🥺
+            </button>
+          </div>
         </div>
 
         <p class="quiz-feedback" id="quiz-feedback"></p>
