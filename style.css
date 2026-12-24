@@ -7,31 +7,31 @@
 }
 
 body {
-  background-color: #000;
+  background-color: #FFF5F7;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   overflow: hidden;
-  color: #fff;
+  color: #5C4B51; /* สีน้ำตาลอมชมพูเข้ม อ่านง่ายและนุ่มนวล */
 }
 
 .app-container {
   position: relative;
   width: 100%;
-  max-width: 430px; /* ขนาดกำลังสวยบนมือถือ */
+  max-width: 430px;
   height: 100vh;
   max-height: 850px;
   overflow: hidden;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(255, 182, 193, 0.45);
 }
 
 .progress-bar-container {
   position: absolute;
-  top: 16px;
-  left: 12px;
-  right: 12px;
+  top: 18px;
+  left: 16px;
+  right: 16px;
   display: flex;
   gap: 6px;
   z-index: 20;
@@ -39,16 +39,16 @@ body {
 
 .progress-segment {
   flex: 1;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: #fff;
+  background: #FF8FAB;
   transition: width 0.3s ease;
 }
 
@@ -59,17 +59,18 @@ body {
 
 .music-btn {
   position: absolute;
-  top: 32px;
+  top: 34px;
   right: 16px;
   z-index: 30;
-  background: rgba(0,0,0,0.4);
-  border: none;
-  color: #fff;
-  font-size: 1.2rem;
-  width: 40px;
-  height: 40px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #fff;
+  color: #5C4B51;
+  font-size: 1.1rem;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
 .slide {
@@ -79,12 +80,12 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 28px;
+  padding: 48px 28px;
   text-align: center;
   opacity: 0;
   transform: scale(0.95);
   pointer-events: none;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .slide.active {
@@ -94,52 +95,77 @@ body {
   z-index: 5;
 }
 
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.75);
+  color: #E07A9A;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
 .title {
-  font-size: 2.8rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 12px 0;
+  font-family: 'Mali', cursive;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 8px 0 12px;
+  color: #4A3B42;
 }
 
 .big-number {
-  font-size: 5rem;
-  font-weight: 800;
-  margin: 10px 0;
+  font-family: 'Mali', cursive;
+  font-size: 4.8rem;
+  font-weight: 700;
+  color: #9B72CF;
+  margin: 8px 0;
 }
 
 .subtitle {
   font-size: 1.1rem;
   font-weight: 600;
-  opacity: 0.9;
+  color: #6D5961;
 }
 
 .desc {
   font-size: 1rem;
-  opacity: 0.85;
+  line-height: 1.6;
+  color: #6D5961;
   margin-top: 12px;
 }
 
 .start-btn {
-  margin-top: 32px;
+  margin-top: 28px;
   padding: 14px 32px;
   border-radius: 50px;
-  border: none;
-  background: #fff;
-  color: #000;
-  font-size: 1.1rem;
-  font-weight: 700;
+  border: 2px solid #fff;
+  background: #FF8FAB;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
   cursor: pointer;
   z-index: 25;
   position: relative;
+  box-shadow: 0 8px 20px rgba(255, 143, 171, 0.4);
+  transition: transform 0.2s;
 }
 
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+/* กรอบรูปสไตล์โพลาลอยด์ */
 .photo-card {
-  width: 260px;
-  height: 320px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 20px 0;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  width: 240px;
+  height: 290px;
+  background: #fff;
+  padding: 12px 12px 32px;
+  border-radius: 16px;
+  margin: 20px 0 16px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
   transform: rotate(-2deg);
 }
 
@@ -147,8 +173,78 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 10px;
 }
 
+.highlight-text {
+  font-family: 'Mali', cursive;
+  font-size: 1.35rem;
+  color: #4A3B42;
+}
+
+/* สไตล์ Quiz */
+.quiz-box {
+  width: 100%;
+  z-index: 25;
+  position: relative;
+}
+
+.quiz-question {
+  font-family: 'Mali', cursive;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  color: #4A3B42;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.quiz-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.85);
+  color: #5C4B51;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, background 0.3s, border-color 0.3s;
+}
+
+.quiz-btn:active {
+  transform: scale(0.97);
+}
+
+.quiz-btn.correct {
+  background: #C7F9CC;
+  border-color: #57CC99;
+  color: #1B4332;
+}
+
+.quiz-btn.wrong {
+  background: #FFD6E0;
+  border-color: #FF8FAB;
+  color: #800F2F;
+}
+
+.quiz-feedback {
+  margin-top: 16px;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6D5961;
+  line-height: 1.4;
+}
+
+/* Top 3 list */
 .top-list {
   list-style: none;
   width: 100%;
@@ -157,28 +253,36 @@ body {
 }
 
 .top-list li {
-  background: rgba(255,255,255,0.18);
-  padding: 16px;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 16px 20px;
+  border-radius: 18px;
   margin-bottom: 12px;
-  font-size: 1.1rem;
+  font-size: 1.02rem;
   font-weight: 600;
   display: flex;
   align-items: center;
   gap: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
 }
 
 .top-list li span {
-  font-size: 1.5rem;
-  font-weight: 800;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  background: #FF8FAB;
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
 }
 
-/* โซนกดเปลี่ยนหน้าซ้าย-ขวา */
+/* โซนกดเปลี่ยนหน้า */
 .nav-zone {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 35%;
+  width: 28%;
   z-index: 15;
 }
 .nav-zone.left { left: 0; }
