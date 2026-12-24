@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our 2026 Wrapped</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ตัวเล่นเพลงพื้นหลัง -->
+  <audio id="bg-music" loop>
+    <source src="assets/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="app-container">
+    <!-- แถบ Progress ด้านบนสไตล์ IG/Spotify Stories -->
+    <div class="progress-bar-container" id="progress-bars"></div>
+
+    <!-- ปุ่มเปิด/ปิดเสียง -->
+    <button class="music-btn" id="music-toggle">🔇</button>
+
+    <!-- สไลด์ที่ 1: หน้าปก -->
+    <section class="slide active" data-bg="#1db954">
+      <div class="content">
+        <p class="subtitle">2026</p>
+        <h1 class="title">OUR WRAPPED</h1>
+        <p class="desc">มาดูกันว่าปี 2026 ของเรามีเรื่องราวอะไรเกิดขึ้นบ้าง</p>
+        <button class="start-btn" onclick="nextSlide()">แตะเพื่อเริ่ม 🚀</button>
+      </div>
+    </section>
+
+    <!-- สไลด์ที่ 2: สถิติเวลาที่อยู่ด้วยกัน -->
+    <section class="slide" data-bg="#ff4d6d">
+      <div class="content">
+        <p class="subtitle">ปีนี้เราใช้เวลาร่วมกันไปทั้งหมด</p>
+        <h1 class="big-number" data-target="365">0</h1>
+        <p class="subtitle">วัน (หรือ 8,760 ชั่วโมง)</p>
+        <p class="desc">และทุกวันก็เป็นวันที่ดีเพราะมีเธออยู่ข้างๆ</p>
+      </div>
+    </section>
+
+    <!-- สไลด์ที่ 3: รูปความทรงจำ -->
+    <section class="slide" data-bg="#7209b7">
+      <div class="content">
+        <p class="subtitle">โมเมนต์ที่เราชอบที่สุดในปีนี้</p>
+        <div class="photo-card">
+          <img src="assets/photo1.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/300x380?text=Add+Your+Photo'">
+        </div>
+        <h2 class="highlight-text">ทริปที่เราไปเที่ยวด้วยกัน</h2>
+        <p class="desc">จำได้ไหมว่าวันนั้นเราขำกันเหนื่อยแค่ไหน</p>
+      </div>
+    </section>
+
+    <!-- สไลด์ที่ 4: Top 3 สิ่งที่ทำด้วยกันบ่อยสุด -->
+    <section class="slide" data-bg="#ff9f1c">
+      <div class="content">
+        <p class="subtitle">Top 3 กิจกรรมแห่งปี</p>
+        <ul class="top-list">
+          <li><span>1</span> หาของอร่อยกินตอนดึก</li>
+          <li><span>2</span> นอนดูซีรีส์ / เล่นเกมด้วยกัน</li>
+          <li><span>3</span> บ่นเรื่องเรียน/งานให้กันฟัง</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- สไลด์ที่ 5: หน้าจบ -->
+    <section class="slide" data-bg="#121212">
+      <div class="content">
+        <h1 class="title">ขอบคุณสำหรับปี 2026</h1>
+        <p class="desc">ไปต่อด้วยกันในปี 2027 นะ รักเธอมาก 💚</p>
+        <button class="start-btn" onclick="restartWrapped()">ดูใหม่อีกรอบ ↺</button>
+      </div>
+    </section>
+
+    <!-- พื้นที่กดซ้าย-ขวาเพื่อเปลี่ยนสไลด์ -->
+    <div class="nav-zone left" onclick="prevSlide()"></div>
+    <div class="nav-zone right" onclick="nextSlide()"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
