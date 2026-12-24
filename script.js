@@ -1,3 +1,4 @@
+const appContainer = document.querySelector('.app-container');
 const slides = document.querySelectorAll('.slide');
 const progressContainer = document.getElementById('progress-bars');
 const music = document.getElementById('bg-music');
@@ -5,6 +6,40 @@ const musicBtn = document.getElementById('music-toggle');
 
 let currentIndex = 0;
 let isPlaying = false;
+
+// สร้างเลเยอร์หัวใจตก + กลิตเตอร์วิบวับ
+function initCuteEffects() {
+  const layer = document.createElement('div');
+  layer.classList.add('falling-layer');
+  appContainer.appendChild(layer);
+
+  // อิโมจิหัวใจและของน่ารักๆ ฟีลหิมะ
+  const emojis = ['💗', '💕', '💖', '🩷', '🤍', '🎀', '🌸', '✨'];
+  for (let i = 0; i < 20; i++) {
+    const item = document.createElement('span');
+    item.classList.add('falling-item');
+    item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    item.style.left = Math.random() * 100 + '%';
+    item.style.fontSize = (Math.random() * 14 + 14) + 'px';
+    item.style.animationDuration = (Math.random() * 5 + 6) + 's';
+    item.style.animationDelay = (Math.random() * 8) + 's';
+    layer.appendChild(item);
+  }
+
+  // จุดกลิตเตอร์วิบวับ
+  for (let i = 0; i < 28; i++) {
+    const dot = document.createElement('span');
+    dot.classList.add('glitter-dot');
+    const size = Math.random() * 5 + 4;
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    dot.style.animationDelay = (Math.random() * 4) + 's';
+    layer.appendChild(dot);
+  }
+}
 
 // สร้างแถบ Progress
 slides.forEach(() => {
@@ -22,7 +57,6 @@ function updateSlide() {
   slides.forEach((slide, idx) => {
     slide.classList.toggle('active', idx === currentIndex);
     if (idx === currentIndex) {
-      slide.style.background = slide.getAttribute('data-bg');
       const numEl = slide.querySelector('.big-number');
       if (numEl) animateNumber(numEl);
     }
@@ -52,12 +86,11 @@ function animateNumber(el) {
 
 // ฟังก์ชันตรวจคำตอบ Quiz
 function checkAnswer(button, event) {
-  event.stopPropagation(); // กันไม่ให้คลิกทะลุไปเปลี่ยนสไลด์
+  event.stopPropagation();
   const isCorrect = button.getAttribute('data-correct') === 'true';
   const feedback = document.getElementById('quiz-feedback');
   const allBtns = document.querySelectorAll('.quiz-btn');
 
-  // ล้างสีเดิมของปุ่มก่อน
   allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
 
   if (isCorrect) {
@@ -86,7 +119,6 @@ function prevSlide() {
 
 function restartWrapped() {
   currentIndex = 0;
-  // รีเซ็ตคำตอบ Quiz เมื่อดูใหม่
   document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('correct', 'wrong'));
   const feedback = document.getElementById('quiz-feedback');
   if (feedback) feedback.innerText = '';
@@ -111,4 +143,5 @@ musicBtn.addEventListener('click', (e) => {
   toggleMusic();
 });
 
+initCuteEffects();
 updateSlide();
