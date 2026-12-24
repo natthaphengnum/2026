@@ -6,8 +6,8 @@ const musicBtn = document.getElementById('music-toggle');
 let currentIndex = 0;
 let isPlaying = false;
 
-// สร้างแถบ Progress ตามจำนวนสไลด์
-slides.forEach((_, idx) => {
+// สร้างแถบ Progress
+slides.forEach(() => {
   const seg = document.createElement('div');
   seg.classList.add('progress-segment');
   const fill = document.createElement('div');
@@ -22,7 +22,7 @@ function updateSlide() {
   slides.forEach((slide, idx) => {
     slide.classList.toggle('active', idx === currentIndex);
     if (idx === currentIndex) {
-      slide.style.backgroundColor = slide.getAttribute('data-bg');
+      slide.style.background = slide.getAttribute('data-bg');
       const numEl = slide.querySelector('.big-number');
       if (numEl) animateNumber(numEl);
     }
@@ -50,6 +50,25 @@ function animateNumber(el) {
   }, 25);
 }
 
+// ฟังก์ชันตรวจคำตอบ Quiz
+function checkAnswer(button, event) {
+  event.stopPropagation(); // กันไม่ให้คลิกทะลุไปเปลี่ยนสไลด์
+  const isCorrect = button.getAttribute('data-correct') === 'true';
+  const feedback = document.getElementById('quiz-feedback');
+  const allBtns = document.querySelectorAll('.quiz-btn');
+
+  // ล้างสีเดิมของปุ่มก่อน
+  allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+  if (isCorrect) {
+    button.classList.add('correct');
+    feedback.innerText = 'ถูกต้องนะค้าบ! 🥳 เปิดดูวนไปทั้งปีไม่เบื่อเลย 💖';
+  } else {
+    button.classList.add('wrong');
+    feedback.innerText = 'เกือบถูกแล้วนะ! ลองทายใหม่อีกทีสิ 🥺';
+  }
+}
+
 function nextSlide() {
   if (!isPlaying) toggleMusic(true);
   if (currentIndex < slides.length - 1) {
@@ -67,6 +86,10 @@ function prevSlide() {
 
 function restartWrapped() {
   currentIndex = 0;
+  // รีเซ็ตคำตอบ Quiz เมื่อดูใหม่
+  document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+  const feedback = document.getElementById('quiz-feedback');
+  if (feedback) feedback.innerText = '';
   updateSlide();
 }
 
